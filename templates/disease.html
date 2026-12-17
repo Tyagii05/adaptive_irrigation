@@ -1,0 +1,31 @@
+{% extends "base.html" %}{% block content %}
+<div style="max-width:600px; margin:30px auto; background:white; padding:25px; border-radius:12px;">
+  <h1>🦠 Disease Detection</h1>
+  <p>Photo upload karo YA symptoms likho - dono se kaam karega.</p>
+  {% with messages = get_flashed_messages() %}
+    {% for m in messages %}<p style="color:red;">{{ m }}</p>{% endfor %}
+  {% endwith %}
+  <form method="POST" enctype="multipart/form-data">
+    <label><b>1. Photo Upload (Best Result)</b></label><br>
+    <input type="file" name="image" accept="image/*" style="width:100%; padding:10px; margin:10px 0; border:1px dashed #aaa; border-radius:8px;"><br>
+    <label><b>2. Ya Symptoms Likho</b></label><br>
+    <textarea name="symptoms" placeholder="e.g. brown spots on leaves, yellow leaves..." style="width:100%; padding:10px; margin:10px 0; height:80px; border-radius:8px;"></textarea><br>
+    <button type="submit" class="btn" style="width:100%; padding:12px; font-size:16px;">🔍 Detect Disease</button>
+  </form>
+  {% if image_url %}
+    <div style="margin-top:20px; text-align:center;"><img src="/{{ image_url }}" style="max-width:100%; border-radius:10px;"></div>
+  {% endif %}
+  {% if result %}
+    <div style="margin-top:20px; background:#f1f8e9; padding:20px; border-radius:10px; border:1px solid #aed581;">
+      <h2>Result ✅</h2>
+      <p><b>Disease:</b> {{ result.disease }}</p>
+      <p><b>Confidence:</b> {{ result.confidence }}%</p>
+      <hr>
+      <p>💊 <b>Medicine:</b> {{ result.medicine or result.treatment }}</p>
+      <p>🧪 <b>Pesticide:</b> {{ result.pesticide or "Neem Oil" }}</p>
+      <p>💧 <b>Water Advice:</b> {{ result.water or "Soil check karke paani do" }}</p>
+      <p>📅 <b>Next Step:</b> {{ result.next or "7 din baad dobara check karo" }}</p>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

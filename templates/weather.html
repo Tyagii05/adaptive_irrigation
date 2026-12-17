@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}
+<div class="container"><h1>🌦️ 7-Day Weather - Meerut</h1><div class="cards">
+{% for d in forecast %}
+<div class="card"><h1>{{ d.icon }}</h1><h3>{{ d.day }}</h3><p class="big">{{ d.temp }}°C</p><p>Rain: {{ d.rain }}mm</p></div>
+{% endfor %}
+</div><div class="ai-box"><h2>💡 AI Tip</h2><p>If rain is more than 5mm tomorrow, DON'T water today. AI will save water for you!</p></div></div>
+{% endblock %}

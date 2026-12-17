@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div style="max-width:400px; margin:40px auto; background:white; padding:25px; border-radius:12px;">
+  <h2>Enter OTP 📩</h2>
+  <p>Email pe aaya 6-digit OTP daalo.</p>
+  {% if error %}<p style="color:red;">{{ error }}</p>{% endif %}
+  {% with messages = get_flashed_messages() %}
+    {% for m in messages %}<p style="color:green;">{{ m }}</p>{% endfor %}
+  {% endwith %}
+  <form method="POST">
+    <label>OTP</label><br>
+    <input type="text" name="otp" placeholder="123456" maxlength="6" required style="width:100%; padding:10px; margin:10px 0; font-size:20px; letter-spacing:5px; text-align:center;"><br>
+    <button type="submit" style="width:100%; padding:12px; background:#2e7d32; color:white; border:none; border-radius:8px;">Verify OTP</button>
+  </form>
+  <p><a href="/forgot-password">Resend OTP</a></p>
+</div>
+{% endblock %}

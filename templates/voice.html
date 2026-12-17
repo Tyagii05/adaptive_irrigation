@@ -1,0 +1,62 @@
+{% extends "base.html" %}{% block content %}
+<div style="max-width:600px; margin:20px auto; background:white; padding:25px; border-radius:15px; text-align:center;">
+  <h1>🎙️ Kisan Dost - Bolo, Samjho</h1>
+  <p>Likne ki zaroorat nahi, bas bolo!</p>
+
+  <button onclick="startListening()" style="width:120px; height:120px; border-radius:50%; background:#e53935; color:white; font-size:50px; border:none; cursor:pointer;">🎤</button>
+  <p>Mic dabao aur bolo - <br><b>"Meri gehu ki patti peeli pad rahi hai"</b></p>
+
+  <div id="youSaid" style="background:#f5f5f5; padding:15px; border-radius:10px; margin:15px 0; display:none;">
+    <b>Tumne bola:</b> <span id="userText"></span>
+  </div>
+
+  <div id="answerBox" style="background:#e8f5e9; padding:20px; border-radius:10px; display:none; text-align:left;">
+    <h3>🤖 Kisan Dost Bola:</h3>
+    <p id="answerText"></p>
+    <button onclick="speakAgain()" style="padding:10px 20px; background:#2e7d32; color:white; border:none; border-radius:8px;">🔊 Dobara Suno</button>
+  </div>
+
+  <p style="font-size:13px; color:#888; margin-top:15px;">Try karo: "brown spots", "peeli patti", "paani kab du", "mandi rate"</p>
+</div>
+
+<script>
+let lastAnswer = "";
+function startListening(){
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SpeechRecognition){ alert("Ye browser voice support nahi karta. Chrome me kholo."); return; }
+  const rec = new SpeechRecognition();
+  rec.lang = 'hi-IN';
+  rec.onresult = function(e){
+    const text = e.results[0][0].transcript;
+    document.getElementById('youSaid').style.display = 'block';
+    document.getElementById('userText').innerText = text;
+    giveAnswer(text.toLowerCase());
+  };
+  rec.start();
+}
+function giveAnswer(t){
+  let ans = "";
+  // 1. BIMARI + 2. FUTURE + 3. PAISA - TEENON EK SAATH
+  if(t.includes("peeli") || t.includes("yellow") || t.includes("pili")){
+    ans = "Tumhari fasal me Zinc ki kami lag rahi hai. Dawa: Zinc Sulphate 5 gram per litre paani me daalo. Pesticide: Neem Oil. Paani: Aaj halka paani do, zyada mat do. Paisa: Aaj paani doge toh 45 rupaye bijli lagegi, kal baarish hai toh kal tak ruk jao, 45 rupaye bach jayenge. 5 din baad dobara check karna.";
+  } else if(t.includes("brown") || t.includes("spot") || t.includes("daag") || t.includes("kala")){
+    ans = "Ye Brown Spot bimari hai. Ye kal ki baarish se aur badhegi, 85 percent chance hai failne ka. Isliye aaj hi dawa daal do. Dawa: Mancozeb 2.5 gram per litre. Paani: 2 din paani band rakho. Paisa: Aaj dawa daal doge toh 500 rupaye bachenge, warna poori fasal kharab ho jayegi.";
+  } else if(t.includes("paani") || t.includes("pani") || t.includes("kab")){
+    ans = "Aaj mitti me nami 43 percent hai. Aaj shaam 5 baje paani do, 6 litre per acre lagega. Kal baarish aane wali hai, isliye aaj kam paani do, 40 rupaye bijli bach jayegi.";
+  } else if(t.includes("mandi") || t.includes("rate") || t.includes("bech")){
+    ans = "Meerut Mandi me Gehu ka rate aaj 2425 rupaye hai, kal 25 rupaye badhne ka chance hai. Meri salah hai kal bechna, 25 rupaye zyada milenge.";
+  } else {
+    ans = "Samajh gaya. Tumhari fasal ke liye salah hai: Aaj mitti check karo, paani kam do, aur patti ki photo Disease wale page pe daal do, main exact dawa bata dunga.";
+  }
+  lastAnswer = ans;
+  document.getElementById('answerBox').style.display = 'block';
+  document.getElementById('answerText').innerText = ans;
+  speakAgain();
+}
+function speakAgain(){
+  const u = new SpeechSynthesisUtterance(lastAnswer);
+  u.lang = 'hi-IN';
+  window.speechSynthesis.speak(u);
+}
+</script>
+{% endblock %}

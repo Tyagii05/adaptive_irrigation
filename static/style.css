@@ -1,0 +1,27 @@
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#F8F9FA;color:#081C15}
+.navbar{background:#1B4332;padding:15px 30px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100}
+.logo{color:white;font-size:22px;font-weight:bold}
+.logo span{color:#52B788}
+.navbar a{color:white;text-decoration:none;margin:0 12px;font-weight:600}
+.navbar a:hover{color:#FFB703}
+.btn{background:#52B788;color:white!important;padding:10px 22px;border-radius:25px;text-decoration:none;display:inline-block;border:none;cursor:pointer;font-weight:bold}
+.btn:hover{background:#2D6A4F}
+.btn-yellow{background:#FFB703;color:#1B4332!important}
+.hero{background:linear-gradient(135deg,#1B4332,#2D6A4F);color:white;padding:70px 30px;text-align:center}
+.hero h1{font-size:48px;margin-bottom:15px}
+.hero p{font-size:19px;opacity:0.9;max-width:700px;margin:0 auto 25px}
+.container{max-width:1100px;margin:0 auto;padding:30px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin:30px 0}
+.card{background:white;padding:25px;border-radius:15px;box-shadow:0 4px 15px rgba(0,0,0,0.08);text-align:center}
+.card h3{color:#1B4332;margin:10px 0}
+.card .big{font-size:38px;font-weight:bold;color:#0077B6}
+.card .green{color:#2D6A4F}
+.form-box{max-width:500px;margin:40px auto;background:white;padding:35px;border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,0.1)}
+.form-box input,.form-box select{width:100%;padding:12px;margin:10px 0;border:1px solid #ddd;border-radius:8px}
+.footer{background:#1B4332;color:white;text-align:center;padding:25px;margin-top:40px}
+.ai-box{background:#D8F3DC;border:2px solid #52B788;padding:30px;border-radius:15px;text-align:center;margin:20px 0}
+.ai-box h2{font-size:32px;color:#1B4332}
+.form-box{max-width:500px;background:white;padding:25px;border-radius:12px;margin:20px 0;display:flex;flex-direction:column;gap:10px}
+.form-box input,.form-box select{padding:12px;border:1px solid #ddd;border-radius:8px}
+.result-box{background:#e8f5e9;padding:20px;border-radius:12px;margin:20px 0}

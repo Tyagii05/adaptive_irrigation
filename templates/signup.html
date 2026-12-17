@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}
+<div class="form-box"><h1>Create Account 🌱</h1>
+{% if error %}<p style="color:red">{{ error }}</p>{% endif %}
+<form method="POST">
+<input type="text" name="name" placeholder="Your Name" required>
+<input type="email" name="email" placeholder="Email" required>
+<input type="password" name="password" placeholder="Password" required>
+<input type="text" name="farm" placeholder="Farm Name - e.g. Tyagi Farm">
+<select name="crop"><option>Wheat</option><option>Rice</option><option>Sugarcane</option><option>Maize</option></select>
+<input type="text" name="land" placeholder="Land Size - e.g. 5 Acre">
+<input type="text" name="location" placeholder="Location - e.g. Meerut">
+<button class="btn" style="width:100%">Signup Free</button></form><br><p>Already have account? <a href="/login">Login</a></p></div>
+{% endblock %}

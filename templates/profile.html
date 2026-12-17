@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block content %}
+<div class="container"><div class="form-box"><h1>👨‍🌾 My Profile</h1><br>
+<p><b>Name:</b> {{ user[1] }}</p><p><b>Email:</b> {{ user[2] }}</p><p><b>Farm:</b> {{ user[4] }}</p><p><b>Crop:</b> {{ user[5] }}</p><p><b>Land:</b> {{ user[6] }}</p><p><b>Location:</b> {{ user[7] }}</p><br>
+<a href="/dashboard" class="btn">Go To Dashboard</a> <a href="/logout" class="btn" style="background:#FF6B6B">Logout</a>
+</div></div>
+{% endblock %}

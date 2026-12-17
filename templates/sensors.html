@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+<h1>📡 Live Sensor Data - Last 24 Hours</h1>
+<p>ESP32 + Soil Sensor - Real-time data from your farm (Demo Mode)</p>
+<table style="width:100%; background:white; border-collapse:collapse;">
+<tr style="background:green; color:white;"><th>Time</th><th>Soil Moisture</th><th>Temp</th><th>Humidity</th><th>Status</th></tr>
+{% for h in history %}
+<tr style="border-bottom:1px solid #ddd; text-align:center;">
+<td>{{h.time}}</td><td>{{h.moisture}}%</td><td>{{h.temp}}°C</td><td>{{h.humidity}}%</td>
+<td>{% if h.moisture < 35 %}🔴 Dry - Need Water{% elif h.moisture < 50 %}🟡 Medium{% else %}🟢 Wet{% endif %}</td>
+</tr>
+{% endfor %}
+</table>
+</div>
+{% endblock %}

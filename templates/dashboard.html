@@ -1,0 +1,48 @@
+{% extends "base.html" %}{% block content %}
+<div style="max-width:800px; margin:20px auto; padding:10px;">
+  <h1>Welcome, {{ name }} 👋</h1>
+  <p>AI Recommendation: <b style="color:#2e7d32; font-size:18px;">{{ action }}</b></p>
+
+  <div style="display:grid; grid-template-columns:1fr 1fr; gap:15px;">
+    <div style="background:white; padding:20px; border-radius:12px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.08);"><p>🌱 Soil Moisture</p><h2>{{ moisture }}%</h2></div>
+    <div style="background:white; padding:20px; border-radius:12px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.08);"><p>🌡️ Temperature</p><h2>{{ temp }}°C</h2></div>
+    <div style="background:white; padding:20px; border-radius:12px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.08);"><p>🌧️ Rain</p><h2>{{ rain }} mm</h2></div>
+    <div style="background:white; padding:20px; border-radius:12px; text-align:center; box-shadow:0 2px 8px rgba(0,0,0,0.08);"><p>💧 Humidity</p><h2>{{ humidity }}%</h2></div>
+  </div>
+
+  <div style="background:#e8f5e9; padding:20px; border-radius:12px; margin-top:15px;">
+    <h2>💧 Water Needed: {{ water }} Litres / Acre</h2>
+    <p>Crop Day: {{ day }} | Pump: {% if water > 0 %}ON 🟢{% else %}OFF - No Need 🔴{% endif %}</p>
+    <p>⏰ <b>Best Time:</b> {% if water > 0 %}Aaj Shaam 5 PM - Kam dhup me paani bachega{% else %}Kal Subah 6 AM ko dobara check karo{% endif %}</p>
+    <p>💰 <b>Water Saved Today:</b> {{ 10 - water }} Litres / Acre (AI ne bachaya)</p>
+    <p>🌧️ <b>Rain Advice:</b> {% if rain > 8 %}Baarish aane wali hai, paani mat do{% else %}Baarish kam hai, soil check karte raho{% endif %}</p>
+  </div>
+
+  <!-- FUTURE PREDICTION BOX - 2 DIN PEHLE WARNING -->
+  <div style="background:{% if risk.color=='red' %}#ffebee{% elif risk.color=='orange' %}#fff3e0{% else %}#e8f5e9{% endif %}; padding:20px; border-radius:12px; margin-top:15px; border-left:5px solid {% if risk.color=='red' %}red{% elif risk.color=='orange' %}orange{% else %}green{% endif %};">
+    <h3>🔮 Future Prediction - 2 Din Pehle Warning</h3>
+    <p><b>{{ risk.disease }} aane ka Chance: {{ risk.risk }}%</b></p>
+    <p>{{ risk.advice }}</p>
+    <p style="font-size:13px; color:#555;">Kyun? Rain {{ rain }}mm + Temp {{ temp }}°C + Humidity {{ humidity }}% = Bimari ke liye best mausam</p>
+    <a href="/disease" class="btn">🦠 Abhi Disease Check Karo</a>
+  </div>
+
+  <!-- PAISA BOX - PAANI + BIJLI + PAISA -->
+  <div style="background:#fff8e1; padding:20px; border-radius:12px; margin-top:15px; border-left:5px solid #ffc107;">
+    <h3>💰 Paani + Bijli + Paisa Ka Hisab</h3>
+    <p><b>Aaj Paani Doge Toh:</b> {{ paisa.cost }} Rs Bijli + {{ paisa.time }} Ghanta Motor Chalegi</p>
+    <p><b>Bachat:</b> {{ paisa.saving }} Rs</p>
+    <p>{{ paisa.msg }}</p>
+    <p style="font-size:13px; color:#555;">Hisab: 1 Litre Paani = 7.5 Rs Bijli | 6 Litre = 1 Ghanta Motor</p>
+  </div>
+
+  <div style="background:white; padding:20px; border-radius:12px; margin-top:15px;">
+    <h3>📊 Last 7 Days - Soil Moisture</h3>
+    <p>Mon: {{ chart_data[0] }}% | Tue: {{ chart_data[1] }}% | Wed: {{ chart_data[2] }}% | Thu: {{ chart_data[3] }}% | Fri: {{ chart_data[4] }}% | Sat: {{ chart_data[5] }}% | Sun: {{ chart_data[6] }}%</p>
+    <p style="color:#888; font-size:13px;">Labels: {{ chart_labels }}</p>
+    <a href="/sensors" class="btn">📡 Live Sensors Dekho</a>
+    <a href="/disease" class="btn">🦠 Disease Check Karo</a>
+    <a href="/voice" class="btn">🎙️ Kisan Dost Se Baat Karo</a>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="container">
+<h1>💰 Mandi Price Today - {{date}}</h1>
+<p>Live rates from Meerut Mandi - Sell at right time!</p>
+<div class="grid">
+{% for m in mandi %}
+<div class="card">
+<h3>{{m.crop}}</h3>
+<p style="font-size:28px; font-weight:bold; color:green;">₹ {{m.price}} / Quintal</p>
+<p>📈 Change: {{m.change}} | 📍 {{m.market}}</p>
+{% if '+' in m.change %}<p style="color:green;">✅ Good Time to Sell</p>{% else %}<p style="color:orange;">⏳ Wait 2-3 Days</p>{% endif %}
+</div>
+{% endfor %}
+</div>
+</div>
+{% endblock %}

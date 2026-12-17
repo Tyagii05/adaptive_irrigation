@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html><head><title>Smart Irrigation AI</title>
+<link rel="stylesheet" href="/static/style.css">
+<style>
+/* Floating Kisan Dost Button */
+.kisan-float{
+  position:fixed; bottom:20px; right:20px; z-index:999;
+  width:70px; height:70px; border-radius:50%;
+  background:#e53935; color:white; font-size:32px;
+  display:flex; align-items:center; justify-content:center;
+  text-decoration:none; box-shadow:0 4px 15px rgba(0,0,0,0.3);
+  animation: pulse 2s infinite;
+}
+@keyframes pulse{
+  0%{transform:scale(1)} 50%{transform:scale(1.08)} 100%{transform:scale(1)}
+}
+.kisan-label{
+  position:fixed; bottom:95px; right:15px; z-index:999;
+  background:#333; color:white; font-size:12px; padding:5px 10px; border-radius:20px;
+}
+.lang-select{
+  padding:6px 10px; border-radius:20px; border:1px solid #ddd; background:white; font-size:14px; cursor:pointer;
+}
+</style>
+</head><body>
+<div class="navbar">
+<div class="logo">🌱 Smart<span>Irrigation</span> AI</div>
+<div>
+<a href="/">Home</a><a href="/dashboard">Dashboard</a><a href="/sensors">📡 Sensors</a><a href="/weather">Weather</a><a href="/mandi">💰 Mandi</a><a href="/fertilizer">🧪 Fertilizer</a><a href="/disease">🦠 Disease</a><a href="/voice">🎙️ Kisan Dost</a><a href="/crops">Crops</a><a href="/profile">Profile</a>
+
+<!-- LANGUAGE SELECTOR -->
+<select class="lang-select" onchange="changeLang(this.value)">
+  <option value="en">🌐 English</option>
+  <option value="hi">🇮🇳 Hindi - हिंदी</option>
+  <option value="pa">🇮🇳 Punjabi - ਪੰਜਾਬੀ</option>
+  <option value="mr">🇮🇳 Marathi - मराठी</option>
+</select>
+
+{% if session.get('user') %}
+<a href="/logout" class="btn">Logout</a>
+{% else %}
+<a href="/login" class="btn">Login</a>
+{% endif %}
+</div></div>
+{% block content %}{% endblock %}
+
+<!-- FLOATING KISAN DOST ICON - HAR PAGE PE DIKHEGA -->
+<div class="kisan-label">Kisan Dost se baat karo 👇</div>
+<a href="/voice" class="kisan-float" title="Kisan Dost se baat karo">🎙️</a>
+
+<div class="footer">🌱 Smart Irrigation AI | Made by Adhiraj Tyagi | Save Water, Save Future 💧 | © 2026</div>
+
+<script>
+function changeLang(lang){
+  localStorage.setItem('kisan_lang', lang);
+  // Simple translation for main headings
+  const dict = {
+    hi: {"Welcome":"Namaste","Dashboard":"Dashboard","Disease":"Bimari","Mandi":"Mandi"},
+    pa: {"Welcome":"Sat Sri Akal","Dashboard":"Dashboard","Disease":"Bimari","Mandi":"Mandi"},
+    mr: {"Welcome":"Namaskar","Dashboard":"Dashboard","Disease":"Azaar","Mandi":"Mandi"},
+    en: {"Welcome":"Welcome","Dashboard":"Dashboard","Disease":"Disease","Mandi":"Mandi"}
+  };
+  alert(lang === 'hi' ? "Bhasha badal gayi - Hindi me! Ab Kisan Dost Hindi me bolega." : lang === 'pa' ? "Bhasha badal gayi - Punjabi!" : lang === 'mr' ? "Bhasha badal gayi - Marathi!" : "Language changed to English!");
+  // Voice page pe bhasha bhejo
+  if(window.location.pathname.includes('/voice')){
+    window.location.href = '/voice?lang=' + lang;
+  }
+}
+</script>
+</body></html>
